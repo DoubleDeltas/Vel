@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" width="520" height="420">
+  <title>스칼라 대수의 계층</title>
+  <desc>Not &lt;: Bool, Not &lt;: [Idxs] &lt;: Int &lt;: Real &lt;: Complex, [Idxs] &lt;: Card. 위의 가로선은 모든 대수가 Any의 부분대수임을, 아래 가로선은 Not이 모든 대수의 부분대수임을 나타낸다.</desc>
+  <defs>
+    <!-- tikz-cd 기본 화살촉("to")을 흉내 낸 굽은 화살촉 -->
+    <marker id="to" viewBox="-7 -5 9 10" refX="0" refY="0" markerWidth="9" markerHeight="10"
+            markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M -6,-4 C -3.5,-1.6 -1.2,-0.4 0,0 C -1.2,0.4 -3.5,1.6 -6,4"
+            fill="none" stroke="#000" stroke-width="1.1" stroke-linecap="round"/>
+    </marker>
+    <style>
+      text { font-family: "Latin Modern Roman", "CMU Serif", "Computer Modern", "Times New Roman", serif;
+             fill: #000; }
+      .obj  { font-size: 22px; text-anchor: middle; dominant-baseline: central; }
+      .var  { font-style: italic; }
+      .note { font-size: 15px; text-anchor: middle; dominant-baseline: central; fill: #333; }
+      .rule { stroke: #000; stroke-width: 1; }
+      .arr  { stroke: #000; stroke-width: 1.1; fill: none; marker-end: url(#to); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="520" height="420" fill="#fff"/>
+
+  <!-- 최대 대수와 최소 대수 -->
+  <text class="obj" x="260" y="36">Any</text>
+  <line class="rule" x1="40" y1="62" x2="480" y2="62"/>
+  <line class="rule" x1="40" y1="340" x2="480" y2="340"/>
+  <text class="obj" x="260" y="368">Not</text>
+
+  <!-- 수 대수의 사슬 -->
+  <text class="obj" x="260" y="110">Complex</text>
+  <text class="obj" x="260" y="170">Real</text>
+  <text class="obj" x="260" y="230">Int</text>
+  <rect x="215" y="273" width="90" height="34" fill="none" stroke="#000" stroke-width="1"/>
+  <text class="obj" x="260" y="290">Idx(<tspan class="var">n</tspan>)</text>
+
+  <!-- 기수, 논리 -->
+  <text class="obj" x="405" y="226">Card</text>
+  <text class="obj" x="90" y="290">Bool</text>
+
+  <!-- 부분대수 화살표 (A → B : A <: B) -->
+  <line class="arr" x1="260" y1="340" x2="260" y2="309"/>
+  <line class="arr" x1="260" y1="272" x2="260" y2="244"/>
+  <line class="arr" x1="260" y1="217" x2="260" y2="184"/>
+  <line class="arr" x1="260" y1="157" x2="260" y2="124"/>
+  <line class="arr" x1="260" y1="97"  x2="260" y2="62"/>
+  <line class="arr" x1="306" y1="272" x2="378" y2="237"/>
+  <line class="arr" x1="90"  y1="340" x2="90"  y2="304"/>
+  <line class="arr" x1="90"  y1="276" x2="90"  y2="62"/>
+
+  <!-- 상자의 뜻 -->
+  <text class="note" x="260" y="402">[Idxs] : Idx(0) → Idx(1) → ⋯ → Idx(⊤)</text>
+</svg>
