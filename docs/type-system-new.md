@@ -127,17 +127,21 @@ $A \lt:\gt B$이면 $A$의 객체를 $B$의 자리에, $B$의 객체를 $A$의 �
 예를 들어 $\mathbf v : \mathrm{Real}^3$이면 $\mathbf v[0] : \mathrm{Real}$이고 그 값은 $\mathbf v$의 첫 원소다. $\mathbf v$를 1항 곱 $\ast_1(\mathrm{Real}^3)$의 자리에 넘겨 $\mathbf w$로 받으면 $\mathbf w[0] : \mathrm{Real}^3$이고 그 값은 $\mathbf v$ 자신이다. 두 결과는 서로 다른 정적 대수에서의 인덱싱이므로 충돌하지 않는다.
 
 #### 스칼라 대수의 계층
-앞서 소개한 스칼라 대수의 계층 구조는 다음과 같다.
+앞서 소개한 스칼라 대수의 계층 구조는 다음과 같다. ($A \to B$는 $A \lt: B$를 나타낸다.)
 
-<p align="center">
-<img src="images/scalar-hierarchy.svg" width="520" alt="스칼라 대수의 계층: Not &lt;: Bool, Not &lt;: [Idxs] &lt;: Int &lt;: Real &lt;: Complex, [Idxs] &lt;: Card, 모든 대수 &lt;: Any">
-</p>
 <!--
-- $\mathrm{Not} <: \mathrm{Bool}$
-- $\mathrm{Not} <: [\mathrm{Idxs}] <: \mathrm{Int} <: \mathrm{Real} <: \mathrm{Complex}$
-- $[\mathrm{Idxs}] <: \mathrm{Card}$
-($[\mathrm{Idxs}]: \mathrm{Idx}(0) <: \mathrm{Idx}(1) <: \cdots <: \mathrm{Idx}(\top)$)
+텍스트 리딩 에이전트를 위한 안내: 아래 <img> 태그로 참조되는 이미지는 다음 내용을 나타내고 있다.
+
+- $\mathrm{Not}$은 모든 대수의 부분대수다.
+- 모든 대수는 $\mathrm{Any}$의 부분대수다.
+- $\mathrm{Not} \to \mathrm{Bool} \to \mathrm{Any}$
+- $\mathrm{Not} \to [\mathrm{Idxs}] \to \mathrm{Int} \to \mathrm{Real} \to \mathrm{Complex} \to \mathrm{Any}$
+- $[\mathrm{Idx}(n)] \to \mathrm{Card} \to \mathrm{Any}$
+- $[\mathrm{Idx}(n)]: \mathrm{Idx}(0) \to \mathrm{Idx}(1) \to \cdots \to \mathrm{Idx}(\top)$
 -->
+<p align="center">
+<img src="images/scalar-hierarchy.svg" width="520" alt="스칼라 대수의 계층: Not &lt;: Bool &lt;: Any, Not &lt;: [Idx(n)] &lt;: Int &lt;: Real &lt;: Complex &lt;: Any, [Idx(n)] &lt;: Card &lt;: Any">
+</p>
 
 ### 2.4. 대수 연산
 VEL은 스칼라 뿐만 아니라 벡터, 행렬, 나아가 다차원 배열(텐서)과 함수 같은 고차원적인 수학적 대상도 다룬다. 이에 대한 타입은 대수 사이의 연산을 통해 구성된 새로운 대수로 나타낼 수 있다.
