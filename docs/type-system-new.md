@@ -118,7 +118,7 @@ $A <:> B$이면 $A$의 객체를 $B$의 자리에, $B$의 객체를 $A$의 자�
 **인덱싱은 정적 대수를 따른다**
 객체 $\mathbf a$의 인덱싱 $\mathbf a[i]$의 결과는 $\mathbf a$가 선언된 대수(정적 대수)의 규칙으로 정한다. 부분대수 관계에 따라 $\mathbf a$를 다른 대수 $B$의 자리에 넘기면, 넘겨받은 쪽은 변환된 객체를 $B$의 규칙으로 인덱싱한다.
 
-예를 들어 $\mathbf v : \mathrm{Real}^3$이면 $\mathbf v[0] : \mathrm{Real}$이고 그 값은 $\mathbf v$의 첫 원소다. $\mathbf v$를 1항 곱 $*_1(\mathrm{Real}^3)$의 자리에 넘겨 $\mathbf w$로 받으면 $\mathbf w[0] : \mathrm{Real}^3$이고 그 값은 $\mathbf v$ 자신이다. 두 결과는 서로 다른 정적 대수에서의 인덱싱이므로 충돌하지 않는다.
+예를 들어 $\mathbf v : \mathrm{Real}^3$이면 $\mathbf v[0] : \mathrm{Real}$이고 그 값은 $\mathbf v$의 첫 원소다. $\mathbf v$를 1항 곱 $\ast_1(\mathrm{Real}^3)$의 자리에 넘겨 $\mathbf w$로 받으면 $\mathbf w[0] : \mathrm{Real}^3$이고 그 값은 $\mathbf v$ 자신이다. 두 결과는 서로 다른 정적 대수에서의 인덱싱이므로 충돌하지 않는다.
 
 #### 스칼라 대수의 계층
 앞서 소개한 스칼라 대수의 계층 구조는 다음과 같다.
@@ -153,44 +153,44 @@ $$ (A \Rightarrow B \Rightarrow C) = (A \Rightarrow (B \Rightarrow C)) $$
 함수 대수 $A \Rightarrow B$, $A' \Rightarrow B'$에 대해
 $$A' <: A \text{ and } B <: B' \Longrightarrow (A \Rightarrow B) <: (A' \Rightarrow B')$$즉, 정의역에 대해 **반공변**(contravariant), 공역에 대해 **공변**(covariant)이다.
 
-#### 곱 대수 "$*_n$"
-$n (\ge 0)$개의 대수 $K_0, K_1, \cdots, K_{n-1}$이 주어졌을 때 **곱 대수** $K_0 * K_1 * \cdots * K_{n-1}$가 존재한다.
+#### 곱 대수 "$\ast_n$"
+$n (\ge 0)$개의 대수 $K_0, K_1, \cdots, K_{n-1}$이 주어졌을 때 **곱 대수** $K_0 \ast K_1 \ast \cdots \ast K_{n-1}$가 존재한다.
 
-대수 연산 $*_n$은 다음을 만족한다.
+대수 연산 $\ast_n$은 다음을 만족한다.
 
 > **원소별 구성**
 $n$개 대수의 곱에 대한 객체
-$$\mathbf a : K_0 * \cdots * K_{n-1}$$가 존재할 때, 모든 인덱스 $i : \mathrm{Idx}(n)$에 대해 ${\mathbf a}[i] : K_i$를 만족한다.
+$$\mathbf a : K_0 \ast \cdots \ast K_{n-1}$$가 존재할 때, 모든 인덱스 $i : \mathrm{Idx}(n)$에 대해 ${\mathbf a}[i] : K_i$를 만족한다.
 
-특히 $0$개 대수의 곱 $*_0()$는 유일하며, 이를 **단위대수** $\mathrm{Unit}$로 정의한다.
+특히 $0$개 대수의 곱 $\ast_0()$는 유일하며, 이를 **단위대수** $\mathrm{Unit}$로 정의한다.
 
 곱 대수는 다음과 같은 성질이 있다.
 
-**1. $*_n$는 타입 간의 이항 연산이 아닌 $n$항 연산이다.**
-즉, 연쇄적인 $*$ 표기는 다음을 뜻한다.
-$$K_0 * K_1 * \cdots * K_{n-1} := *_n(K_0, K_1, \cdots, K_{n-1})$$
+**1. $\ast_n$는 타입 간의 이항 연산이 아닌 $n$항 연산이다.**
+즉, 연쇄적인 $\ast$ 표기는 다음을 뜻한다.
+$$K_0 \ast K_1 \ast \cdots \ast K_{n-1} := \ast_n(K_0, K_1, \cdots, K_{n-1})$$
 
 **2. 교환법칙, 결합법칙이 성립하지 않는다.**
 - 교환법칙: 대수의 순서를 바꾼 곱이 같은 것은 모든 대수가 같을 때, 그리고 그 때에만 성립한다.
-$$K_0 * K_1 * \cdots * K_{n-1} = K_{\sigma(0)} * K_{\sigma(1)} * \cdots * K_{\sigma(n-1)} \\
+$$K_0 \ast K_1 \ast \cdots \ast K_{n-1} = K_{\sigma(0)} \ast K_{\sigma(1)} \ast \cdots \ast K_{\sigma(n-1)} \\
 \iff K_0 = K_{\sigma(0)},\ K_1 = K_{\sigma(1)},\ \cdots,\  K_{n-1} = K_{\sigma(n-1)} $$
 - 결합법칙: 왼쪽 곱과 오른쪽 곱 모두 결합법칙이 성립하지 않는다.
-$$(K_0 * K_1 * \cdots * K_{n-1}) * K' \ne K_0 * K_1 * \cdots * K_{n-1} * K' \\
-K' * (K_0 * K_1 * \cdots * K_{n-1}) \ne K_0 * K_1 * \cdots * K_{n-1} * K'$$
+$$(K_0 \ast K_1 \ast \cdots \ast K_{n-1}) \ast K' \ne K_0 \ast K_1 \ast \cdots \ast K_{n-1} \ast K' \\
+K' \ast (K_0 \ast K_1 \ast \cdots \ast K_{n-1}) \ne K_0 \ast K_1 \ast \cdots \ast K_{n-1} \ast K'$$
 
 또한 곱 대수끼리 다음과 같은 부분대수 규칙을 가진다.
 
 **단항 곱**
-단일 대수의 곱 $*_1(K)$은 $K$ 자신과 상호 변환할 수 있다.
-$$*_1(K) <:> K$$
+단일 대수의 곱 $\ast_1(K)$은 $K$ 자신과 상호 변환할 수 있다.
+$$\ast_1(K) <:> K$$
 
 **피연산자에 의한 계층**
 $n$개의 모든 인덱스 $i: \mathrm{Idx}(n)$에 대해 $A_i <: B_i$가 성립한다면,
-$$A_0*A_1*\cdots*A_{n-1} <: B_0*B_1*\cdots*B_{n-1}$$가 성립한다.
+$$A_0\ast A_1\ast\cdots\ast A_{n-1} <: B_0\ast B_1\ast\cdots\ast B_{n-1}$$가 성립한다.
 
 **함수화**
-곱 대수 $K_0*K_1*\cdots*K_{n-1}$에 대해 다음이 성립한다.
-$$K_0*K_1*\cdots*K_{n-1} <: \mathrm{Idx}(n) \Rightarrow K_0 \mid K_1 \mid \cdots \mid K_{n-1}$$
+곱 대수 $K_0\ast K_1\ast\cdots\ast K_{n-1}$에 대해 다음이 성립한다.
+$$K_0\ast K_1\ast\cdots\ast K_{n-1} <: \mathrm{Idx}(n) \Rightarrow K_0 \mid K_1 \mid \cdots \mid K_{n-1}$$
 
 특히 $n=0$일 때 합 대수의 항등원이 $\mathrm{Not}$이므로
 $$\mathrm{Unit} <: \mathrm{Idx}(0) \Rightarrow \mathrm{Not}$$
@@ -227,7 +227,7 @@ $$A <: B \Longrightarrow A^{\mathbf d} <: B^{\mathbf d} $$
 
 **거듭 곱**
 길이가 $1$ 이상인 벡터 대수는 같은 대수를 $n$항 곱한 곱 대수와 상호 부분대수다.
-$$K^n <:> \underbrace{K * K * \cdots * K}_{n} = *_n(K, K, \cdots, K)$$
+$$K^n <:> \underbrace{K \ast K \ast \cdots \ast K}_{n} = \ast_n(K, K, \cdots, K)$$
 
 특히 $n=1$인 경우 곱의 부분대수성을 적용하면 다음을 얻을 수 있다.
 $$K^1 <:> K$$
@@ -237,7 +237,7 @@ $$K^0 <: \mathrm{Unit}, \quad \mathrm{Unit} \cancel{<:} K^0$$
 
 **함수화**
 배열 대수 $K^{(d_0, d_1, \cdots, d_{p-1})}$에 대해 다음이 성립한다.
-$$K^{(d_0, d_1, \cdots, d_{p-1})} <: \mathrm{Idx}(d_0) * \mathrm{Idx}(d_1) * \cdots * \mathrm{Idx}(d_{p-1}) \Rightarrow K$$
+$$K^{(d_0, d_1, \cdots, d_{p-1})} <: \mathrm{Idx}(d_0) \ast \mathrm{Idx}(d_1) \ast \cdots \ast \mathrm{Idx}(d_{p-1}) \Rightarrow K$$
 
 랭크 $p \ge 2$이면 페이징에 따라 다음도 성립한다.
 $$K^{(d_0, d_1, \cdots, d_{p-1})} <: \mathrm{Idx}(d_0) \Rightarrow K^{(d_1, \cdots, d_{p-1})}$$
