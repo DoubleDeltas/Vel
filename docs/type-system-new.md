@@ -68,20 +68,26 @@ VEL에서는 이들은 모두 $\mathrm{Int}$라는 하나의 대수로 취급되
 음이 아닌 자연수와 무한대를 나타내는 원소 $\top$(VEL: `inf`)으로 구성되어 있다. (엄밀하게 $\top$은 가산 무한의 크기 $\aleph_0$와 같다.)
   
 벡터, 행렬 등의 배열에 대한 각 방향의 크기를 나타낼 때 사용된다.
-$$ \mathrm{Card} := 0 \mid \mathbb{N} \mid \top $$
+
+```math
+\mathrm{Card} := 0 \mid \mathbb{N} \mid \top
+```
 
 **인덱스 $\mathrm{Idx}(n)$**
 인덱스는 주어진 기수 $n : \mathrm{Card}$에 대해 $0$ 이상 $n$ 미만의 정수만 허용하는 스칼라 대수다.
 
   벡터, 행렬 등의 배열에 대한 인덱스를 나타낼 때 사용된다. 크기가 $n$인 축에 대한 인덱스는 $\mathrm{Idx}(n)$ 타입을 가진다.
-$$ \begin{aligned}
+
+```math
+\begin{aligned}
 \mathrm{Idx}(n) :=& \ [0,n) \\
-=& \left\{ i : \mathrm{Card} \mid 0 \le i < n \right\} \\
+=& \left\{ i : \mathrm{Card} \mid 0 \le i \lt n \right\} \\
 =& \begin{cases}
-0 \mid 1 \mid \cdots \mid n-1 && (n < \top) \\
+0 \mid 1 \mid \cdots \mid n-1 && (n \lt \top) \\
 0 \mid \mathbb{N} && (n = \top)
 \end{cases}
-\end{aligned} $$
+\end{aligned}
+```
 
 
 #### 특수 대수
@@ -95,23 +101,23 @@ Java의 `Object` (non-null), Kotlin의 `Any` (non-null), Typescript의 `unknown`
 Kotlin의 `Nothing?`, Typescript의 `never`, Rust의 `!`에 해당한다. 모든 대수의 부분대수로, 어떠한 객체도 `Not` 타입을 가지지 않는다. 정의되지 않는 연산, 오류의 결과가 되는 대수다.
 
 ### 2.3. 대수의 비교
-대수 $A$, $B$에 대해 $A <: B$라는 것은 다음을 뜻한다.
+대수 $A$, $B$에 대해 $A \lt: B$라는 것은 다음을 뜻한다.
 <table>
 <tr><td>
 $A$는 $B$의 <b>부분대수</b>(subalgebra)다. 대수 $B$의 객체를 대입할 수 있는 모든 곳에 $a:A$를 대입할 수 있다.
 </td></tr>
 </table>
 
-또, $A <: B$이면서 $B <: A$일 때 $A$와 $B$를 **상호 부분대수**(mutual subalgebras)라 하며 $A <:> B$로 쓴다.
+또, $A \lt: B$이면서 $B \lt: A$일 때 $A$와 $B$를 **상호 부분대수**(mutual subalgebras)라 하며 $A \lt:\gt B$로 쓴다.
 
 부분대수는 반사성, 추이성을 가진다. 즉, 부분대수는 **준순서 관계**다.
-1. **반사성**: 모든 대수 $A$에 대해 $A <: A$
-2. **추이성**: 모든 대수 $A, B, C$에 대해 $A <: B$이고 $B <: C$이면 $A <: C$
+1. **반사성**: 모든 대수 $A$에 대해 $A \lt: A$
+2. **추이성**: 모든 대수 $A, B, C$에 대해 $A \lt: B$이고 $B \lt: C$이면 $A \lt: C$
 
-한편, $A = B$이면 반사성에 의해 $A <:> B$이지만 $A <:> B$라고 반드시 $A = B$는 아니다.
+한편, $A = B$이면 반사성에 의해 $A \lt:\gt B$이지만 $A \lt:\gt B$라고 반드시 $A = B$는 아니다.
 
 **상호 부분대수 사이의 변환**
-$A <:> B$이면 $A$의 객체를 $B$의 자리에, $B$의 객체를 $A$의 자리에 쓸 수 있다. 이때 일어나는 두 변환 $A \to B$, $B \to A$는 서로의 역이다. 즉 $a : A$를 $B$의 객체로 바꾼 뒤 다시 $A$의 객체로 바꾸면 $a$ 자신이다.
+$A \lt:\gt B$이면 $A$의 객체를 $B$의 자리에, $B$의 객체를 $A$의 자리에 쓸 수 있다. 이때 일어나는 두 변환 $A \to B$, $B \to A$는 서로의 역이다. 즉 $a : A$를 $B$의 객체로 바꾼 뒤 다시 $A$의 객체로 바꾸면 $a$ 자신이다.
 
 부분대수의 성립은 어떤 규칙에 따라 유도되어도 모두 같은 변환이어야 한다.
 
@@ -171,30 +177,41 @@ $A <:> B$이면 $A$의 객체를 $B$의 자리에, $B$의 객체를 $A$의 자�
 ### 2.4. 대수 연산
 VEL은 스칼라 뿐만 아니라 벡터, 행렬, 나아가 다차원 배열(텐서)과 함수 같은 고차원적인 수학적 대상도 다룬다. 이에 대한 타입은 대수 사이의 연산을 통해 구성된 새로운 대수로 나타낼 수 있다.
 
-#### 합 대수 "$\mid$"
+#### 합 대수 "$`\mid`$"
 > 합 대수는 VEL에서 직접 다루지 않지만, 아래의 설명을 위해 소개되는 연산이다.
 
-대수 $A, B$에 대해 $A \mid B$는 부분대수 관계 "$<:$"가 정의되었을 때 $A$와 $B$의 최소 상계(least upper bound)로 정의한다.
-$$A \mid B := \min \left\{ K \ \vert \ A<:K, \ B <: K \right\}$$
+대수 $A, B$에 대해 $A \mid B$는 부분대수 관계 "$`\lt:`$"가 정의되었을 때 $A$와 $B$의 최소 상계(least upper bound)로 정의한다.
 
-즉, $A <: A \mid B$이고 $B <: A \mid B$이며, $A <: K$이며 동시에 $B <: K$인 모든 대수 $K$에 대해 $A \mid B <: K$를 만족하는 대수 중 하나다. (어느 것으로 정해도 조건을 만족하는 다른 모든 대수와 서로 상호 부분대수 관계를 가진다.)
+```math
+A \mid B := \min \left\{ K \ \vert \ A \lt: K, \ B \lt: K \right\}
+```
+
+즉, $A \lt: A \mid B$이고 $B \lt: A \mid B$이며, $A \lt: K$이며 동시에 $B \lt: K$인 모든 대수 $K$에 대해 $A \mid B \lt: K$를 만족하는 대수 중 하나다. (어느 것으로 정해도 조건을 만족하는 다른 모든 대수와 서로 상호 부분대수 관계를 가진다.)
 
 교환법칙, 결합법칙을 만족한다.
 
 여러 대수의 합 $K_0 \mid K_1 \mid \cdots \mid K_{n-1}$도 같은 방식으로 모든 $K_i$의 상계 중 최소인 대수로 정한다. $n = 0$이면 모든 대수가 상계이므로 빈 합은 최소 대수 $\mathrm{Not}$이다.
 
-#### 함수 대수 "$\Rightarrow$"
+#### 함수 대수 "$`\Rightarrow`$"
 2개의 대수 $A, B$이 주어졌을 때 **함수 대수** $A \Rightarrow B$가 존재한다. 이 때 $A$를 **정의역**(domain), $B$를 **공역**(codomain)이라고 한다.
 
 **오른쪽 결합법칙**
 $\Rightarrow$는 오른쪽 결합법칙이 성립한다. 이로서 고차 범함수 대수의 표현이 더 간략해진다.
-$$ (A \Rightarrow B \Rightarrow C) = (A \Rightarrow (B \Rightarrow C)) $$
+
+```math
+(A \Rightarrow B \Rightarrow C) = (A \Rightarrow (B \Rightarrow C))
+```
 
 **공변성, 반공변성**
 함수 대수 $A \Rightarrow B$, $A' \Rightarrow B'$에 대해
-$$A' <: A \text{ and } B <: B' \Longrightarrow (A \Rightarrow B) <: (A' \Rightarrow B')$$즉, 정의역에 대해 **반공변**(contravariant), 공역에 대해 **공변**(covariant)이다.
 
-#### 곱 대수 "$\ast_n$"
+```math
+A' \lt: A \text{ and } B \lt: B' \Longrightarrow (A \Rightarrow B) \lt: (A' \Rightarrow B')
+```
+
+즉, 정의역에 대해 **반공변**(contravariant), 공역에 대해 **공변**(covariant)이다.
+
+#### 곱 대수 "$`\ast_n`$"
 $n (\ge 0)$개의 대수 $K_0, K_1, \cdots, K_{n-1}$이 주어졌을 때 **곱 대수** $K_0 \ast K_1 \ast \cdots \ast K_{n-1}$가 존재한다.
 
 대수 연산 $\ast_n$은 다음을 만족한다.
@@ -209,32 +226,50 @@ $$\mathbf a : K_0 \ast \cdots \ast K_{n-1}$$가 존재할 때, 모든 인덱스 
 
 **1. $\ast_n$는 타입 간의 이항 연산이 아닌 $n$항 연산이다.**
 즉, 연쇄적인 $\ast$ 표기는 다음을 뜻한다.
-$$K_0 \ast K_1 \ast \cdots \ast K_{n-1} := \ast_n(K_0, K_1, \cdots, K_{n-1})$$
+
+```math
+K_0 \ast K_1 \ast \cdots \ast K_{n-1} := \ast_n(K_0, K_1, \cdots, K_{n-1})
+```
 
 **2. 교환법칙, 결합법칙이 성립하지 않는다.**
 - 교환법칙: 대수의 순서를 바꾼 곱이 같은 것은 모든 대수가 같을 때, 그리고 그 때에만 성립한다.
-$$K_0 \ast K_1 \ast \cdots \ast K_{n-1} = K_{\sigma(0)} \ast K_{\sigma(1)} \ast \cdots \ast K_{\sigma(n-1)} \\
-\iff K_0 = K_{\sigma(0)},\ K_1 = K_{\sigma(1)},\ \cdots,\  K_{n-1} = K_{\sigma(n-1)} $$
+
+```math
+K_0 \ast K_1 \ast \cdots \ast K_{n-1} = K_{\sigma(0)} \ast K_{\sigma(1)} \ast \cdots \ast K_{\sigma(n-1)} \\
+\iff K_0 = K_{\sigma(0)},\ K_1 = K_{\sigma(1)},\ \cdots,\ K_{n-1} = K_{\sigma(n-1)}
+```
 - 결합법칙: 왼쪽 곱과 오른쪽 곱 모두 결합법칙이 성립하지 않는다.
-$$(K_0 \ast K_1 \ast \cdots \ast K_{n-1}) \ast K' \ne K_0 \ast K_1 \ast \cdots \ast K_{n-1} \ast K' \\
-K' \ast (K_0 \ast K_1 \ast \cdots \ast K_{n-1}) \ne K_0 \ast K_1 \ast \cdots \ast K_{n-1} \ast K'$$
+
+```math
+(K_0 \ast K_1 \ast \cdots \ast K_{n-1}) \ast K' \ne K_0 \ast K_1 \ast \cdots \ast K_{n-1} \ast K' \\
+K' \ast (K_0 \ast K_1 \ast \cdots \ast K_{n-1}) \ne K_0 \ast K_1 \ast \cdots \ast K_{n-1} \ast K'
+```
 
 또한 곱 대수끼리 다음과 같은 부분대수 규칙을 가진다.
 
 **단항 곱**
 단일 대수의 곱 $\ast_1(K)$은 $K$ 자신과 상호 변환할 수 있다.
-$$\ast_1(K) <:> K$$
+
+```math
+\ast_1(K) \lt:\gt K
+```
 
 **피연산자에 의한 계층**
-$n$개의 모든 인덱스 $i: \mathrm{Idx}(n)$에 대해 $A_i <: B_i$가 성립한다면,
-$$A_0\ast A_1\ast\cdots\ast A_{n-1} <: B_0\ast B_1\ast\cdots\ast B_{n-1}$$가 성립한다.
+$n$개의 모든 인덱스 $i: \mathrm{Idx}(n)$에 대해 $A_i \lt: B_i$가 성립한다면,
+$$A_0\ast A_1\ast\cdots\ast A_{n-1} \lt: B_0\ast B_1\ast\cdots\ast B_{n-1}$$가 성립한다.
 
 **함수화**
 곱 대수 $K_0\ast K_1\ast\cdots\ast K_{n-1}$에 대해 다음이 성립한다.
-$$K_0\ast K_1\ast\cdots\ast K_{n-1} <: \mathrm{Idx}(n) \Rightarrow K_0 \mid K_1 \mid \cdots \mid K_{n-1}$$
+
+```math
+K_0\ast K_1\ast\cdots\ast K_{n-1} \lt: \mathrm{Idx}(n) \Rightarrow K_0 \mid K_1 \mid \cdots \mid K_{n-1}
+```
 
 특히 $n=0$일 때 합 대수의 항등원이 $\mathrm{Not}$이므로
-$$\mathrm{Unit} <: \mathrm{Idx}(0) \Rightarrow \mathrm{Not}$$
+
+```math
+\mathrm{Unit} \lt: \mathrm{Idx}(0) \Rightarrow \mathrm{Not}
+```
 
 #### 배열 대수 $K^\mathbf d$
 자연수 $p : \mathbb N$를 길이로 하는 기수 벡터 $\mathbf d := (d_0, d_1, \cdots, d_{p-1})$가 정해졌을 때 **배열 대수** $$K^{\mathbf d} = K^{(d_0, d_1, \cdots, d_{p-1})}$$가 존재한다. 특히
@@ -264,24 +299,42 @@ $${\mathbf A}[i_0][i_1]\cdots[i_{p-1}] = {\mathbf A}[i_0, \cdots, i_{p-1}] : K$$
 
 **밑 대수에 의한 계층**
 모양이 $\mathbf d$로 주어졌을 때, 대수 $A$, $B$에 대해,
-$$A <: B \Longrightarrow A^{\mathbf d} <: B^{\mathbf d} $$
+
+```math
+A \lt: B \Longrightarrow A^{\mathbf d} \lt: B^{\mathbf d}
+```
 
 **거듭 곱**
 길이가 $1$ 이상인 벡터 대수는 같은 대수를 $n$항 곱한 곱 대수와 상호 부분대수다.
-$$K^n <:> \underbrace{K \ast K \ast \cdots \ast K}_{n} = \ast_n(K, K, \cdots, K)$$
+
+```math
+K^n \lt:\gt \underbrace{K \ast K \ast \cdots \ast K}_{n} = \ast_n(K, K, \cdots, K)
+```
 
 특히 $n=1$인 경우 곱의 부분대수성을 적용하면 다음을 얻을 수 있다.
-$$K^1 <:> K$$
+
+```math
+K^1 \lt:\gt K
+```
 
 한편 길이가 $0$인 벡터 대수 $K^0$를 $\mathrm{Unit}$으로 취급할 수는 있지만, 역은 성립하지 않는다. $\mathrm{Unit}$으로 변환되면서 대수 정보를 잃기 때문이다.
-$$K^0 <: \mathrm{Unit}, \quad \mathrm{Unit} \cancel{<:} K^0$$
+
+```math
+K^0 \lt: \mathrm{Unit}, \quad \mathrm{Unit} \cancel{\lt:} K^0
+```
 
 **함수화**
 배열 대수 $K^{(d_0, d_1, \cdots, d_{p-1})}$에 대해 다음이 성립한다.
-$$K^{(d_0, d_1, \cdots, d_{p-1})} <: \mathrm{Idx}(d_0) \ast \mathrm{Idx}(d_1) \ast \cdots \ast \mathrm{Idx}(d_{p-1}) \Rightarrow K$$
+
+```math
+K^{(d_0, d_1, \cdots, d_{p-1})} \lt: \mathrm{Idx}(d_0) \ast \mathrm{Idx}(d_1) \ast \cdots \ast \mathrm{Idx}(d_{p-1}) \Rightarrow K
+```
 
 랭크 $p \ge 2$이면 페이징에 따라 다음도 성립한다.
-$$K^{(d_0, d_1, \cdots, d_{p-1})} <: \mathrm{Idx}(d_0) \Rightarrow K^{(d_1, \cdots, d_{p-1})}$$
+
+```math
+K^{(d_0, d_1, \cdots, d_{p-1})} \lt: \mathrm{Idx}(d_0) \Rightarrow K^{(d_1, \cdots, d_{p-1})}
+```
 
 
 ## 3. 포맷의 구성
