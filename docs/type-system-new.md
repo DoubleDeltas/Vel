@@ -218,7 +218,7 @@ $n (\ge 0)$개의 대수 $K_0, K_1, \cdots, K_{n-1}$이 주어졌을 때 **곱 �
 
 > **원소별 구성**
 $n$개 대수의 곱에 대한 객체
-$$\mathbf a : K_0 \ast \cdots \ast K_{n-1}$$가 존재할 때, 모든 인덱스 $i : \mathrm{Idx}(n)$에 대해 ${\mathbf a}[i] : K_i$를 만족한다.
+곱 대수의 객체 $\mathbf a : K_0 \ast \cdots \ast K_{n-1}$가 존재할 때, 모든 인덱스 $i : \mathrm{Idx}(n)$에 대해 ${\mathbf a}[i] : K_i$를 만족한다.
 
 특히 $0$개 대수의 곱 $\ast_0()$는 유일하며, 이를 **단위대수** $\mathrm{Unit}$로 정의한다.
 
@@ -255,8 +255,11 @@ K' \ast (K_0 \ast K_1 \ast \cdots \ast K_{n-1}) \ne K_0 \ast K_1 \ast \cdots \as
 ```
 
 **피연산자에 의한 계층**
-$n$개의 모든 인덱스 $i: \mathrm{Idx}(n)$에 대해 $A_i \lt: B_i$가 성립한다면,
-$$A_0\ast A_1\ast\cdots\ast A_{n-1} \lt: B_0\ast B_1\ast\cdots\ast B_{n-1}$$가 성립한다.
+$n$개의 모든 인덱스 $i: \mathrm{Idx}(n)$에 대해 $A_i \lt: B_i$가 성립한다면 다음이 성립한다.
+
+```math
+A_0\ast A_1\ast\cdots\ast A_{n-1} \lt: B_0\ast B_1\ast\cdots\ast B_{n-1}
+```
 
 **함수화**
 곱 대수 $K_0\ast K_1\ast\cdots\ast K_{n-1}$에 대해 다음이 성립한다.
@@ -272,7 +275,13 @@ K_0\ast K_1\ast\cdots\ast K_{n-1} \lt: \mathrm{Idx}(n) \Rightarrow K_0 \mid K_1 
 ```
 
 #### 배열 대수 $K^\mathbf d$
-자연수 $p : \mathbb N$를 길이로 하는 기수 벡터 $\mathbf d := (d_0, d_1, \cdots, d_{p-1})$가 정해졌을 때 **배열 대수** $$K^{\mathbf d} = K^{(d_0, d_1, \cdots, d_{p-1})}$$가 존재한다. 특히
+자연수 $p : \mathbb N$를 길이로 하는 기수 벡터 $\mathbf d := (d_0, d_1, \cdots, d_{p-1})$가 정해졌을 때 배열 대수 $K^{\mathbf d}$가 존재한다. 여기서
+
+```math
+K^{\mathbf d} = K^{(d_0, d_1, \cdots, d_{p-1})}
+```
+
+이다. 특히
 - $p=1$일 때 **벡터 대수**
 - $p=2$일 때 **행렬 대수**
 
@@ -285,15 +294,28 @@ K_0\ast K_1\ast\cdots\ast K_{n-1} \lt: \mathrm{Idx}(n) \Rightarrow K_0 \mid K_1 
 배열 대수는 다음을 만족한다.
 
 > **(i) 원소별 구성**
-배열 대수 $K^{(d_0, d_1, \cdots, d_{p-1})}$의 원소
-$$\mathbf A : K^{(d_0, d_1, \cdots, d_{p-1})}$$가 존재할 때 모든 인덱스 $i_0 : \mathrm{Idx}(d_0), \cdots, i_{p-1} : \mathrm{Idx}(d_{p-1})$에 대해 $${\mathbf A}[i_0, \cdots, i_{p-1}] : K$$를 만족한다.
+배열 대수 $K^{(d_0, d_1, \cdots, d_{p-1})}$의 원소 $\mathbf A : K^{(d_0, d_1, \cdots, d_{p-1})}$가 존재할 때 모든 인덱스 $i_0 : \mathrm{Idx}(d_0), \cdots, i_{p-1} : \mathrm{Idx}(d_{p-1})$에 대해
+
+```math
+\mathbf A[i_0, \cdots, i_{p-1}] : K
+```
+
+를 만족한다.
 
 > **(ii) 페이징 (paging)**
-랭크 $p \ge 2$인 배열 대수 $K^{(d_0, d_1, \cdots, d_{p-1})}$의 원소
-$$\mathbf A : K^{(d_0, d_1, \cdots, d_{p-1})}$$가 존재할 때 가장 왼쪽 인덱스 $i_0 : \mathrm{Idx}(d_0)$에 대해 $${\mathbf A}[i_0] : K^{(d_1, \cdots, d_{p-1})}$$를 만족한다. 이를 반복 적용하면,
-$${\mathbf A}[i_0][i_1]\cdots[i_{p-1}] = {\mathbf A}[i_0, \cdots, i_{p-1}] : K$$를 얻을 수 있다.
+랭크 $p \ge 2$인 배열 대수 $K^{(d_0, d_1, \cdots, d_{p-1})}$의 원소 $\mathbf A : K^{(d_0, d_1, \cdots, d_{p-1})}$에 대해, 가장 왼쪽 인덱스 $i_0 : \mathrm{Idx}(d_0)$로 페이징한 결과는 다음 대수에 속한다.
 
-주의: (ii)에서 $${\mathbf A}[i_0][i_1]\cdots[i_{p-1}] = {\mathbf A}[i_0, \cdots, i_{p-1}] : K$$가 성립한다고 해서 반드시 $\mathbf A : K^{(d_0, d_1, \cdots, d_{p-1})}$인 것은 아니다.
+```math
+\mathbf A[i_0] : K^{(d_1, \cdots, d_{p-1})}
+```
+
+이를 반복 적용하면
+
+```math
+\mathbf A[i_0][i_1]\cdots[i_{p-1}] = \mathbf A[i_0, \cdots, i_{p-1}] : K
+```
+
+주의: (ii)에서 $\mathbf A[i_0][i_1]\cdots[i_{p-1}] = \mathbf A[i_0, \cdots, i_{p-1}] : K$가 성립한다고 해서 반드시 $\mathbf A : K^{(d_0, d_1, \cdots, d_{p-1})}$인 것은 아니다.
 
 배열 대수에 관한 부분대수 규칙은 다음과 같다.
 
